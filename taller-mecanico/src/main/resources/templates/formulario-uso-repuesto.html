@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Asignar Repuesto - AutoSys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom mb-5">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-cogs me-2"></i> AutoSys Management</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0"><i class="fas fa-hand-holding-gear me-2" style="color: var(--color-neon);"></i> Asignar Repuesto</h3>
+            <a th:href="@{/uso-repuestos}" class="btn btn-outline-secondary">
+                <i class="fas fa-times me-1"></i> Cancelar
+            </a>
+        </div>
+
+        <div class="card shadow-lg" style="border: 1px solid var(--color-border); border-radius: 12px;">
+            <div class="card-body p-4 p-md-5">
+                <div th:if="${error}" class="alert alert-danger text-start p-3 mb-4 shadow-sm" role="alert" style="border-radius: 8px; border-left: 5px solid #dc3545;">
+                    <i class="fas fa-exclamation-triangle me-2"></i> <span th:text="${error}"></span>
+                </div>
+                <div th:if="${exito}" class="alert alert-success text-start p-3 mb-4 shadow-sm" role="alert" style="border-radius: 8px; border-left: 5px solid #198754;">
+                    <i class="fas fa-check-circle me-2"></i> <span th:text="${exito}"></span>
+                </div>
+                <form th:action="@{/uso-repuestos/guardar}" th:object="${usoRepuesto}" method="POST">
+                    
+                    <input type="hidden" th:field="*{usoId}">
+
+                    <div class="row g-4">
+                        
+                        <div class="col-12">
+                            <label class="form-label"><i class="fas fa-tools me-2" style="color: var(--text-muted);"></i>Seleccionar Mantenimiento</label>
+                            <select th:field="*{mantenimiento}" class="form-select" required>
+                                <option value="">-- Seleccione el Mantenimiento --</option>
+                                <option th:each="m : ${listaMantenimientos}" 
+                                        th:value="${m.mantenimientoId}" 
+                                        th:text="${'Mantenimiento #' + m.mantenimientoId + ' - Vehículo: ' + m.vehiculo.placa}"></option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label"><i class="fas fa-box me-2" style="color: var(--text-muted);"></i>Seleccionar Repuesto</label>
+                            <select th:field="*{repuesto}" class="form-select" required>
+                                <option value="">-- Seleccione el Repuesto --</option>
+                                <option th:each="r : ${listaRepuestos}" 
+                                        th:value="${r.repuestoId}" 
+                                        th:text="${r.nombre + ' (Stock: ' + r.stock + ')'}"></option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label"><i class="fas fa-calculator me-2" style="color: var(--text-muted);"></i>Cantidad Utilizada</label>
+                            <input type="number" th:field="*{cantidad}" class="form-control" required min="1" placeholder="Ej: 2">
+                        </div>
+
+                    </div>
+
+                    <hr class="mt-5 mb-4">
+                    
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-success px-4 py-2" style="border-radius: 8px;">
+                            <i class="fas fa-save me-2"></i> Guardar Registro
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

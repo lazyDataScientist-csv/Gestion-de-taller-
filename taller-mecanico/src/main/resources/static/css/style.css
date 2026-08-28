@@ -1,0 +1,304 @@
+/* ==========================================================================
+   PALETA DE COLORES Y VARIABLES GLOBALES
+   ========================================================================== */
+:root {
+    --bg-base: #071014;       /* Fondo profundo */
+    --bg-nav: #0a1f24;        /* Navegación y Header de tablas */
+    --bg-card: #0f3a3f;       /* Tarjetas y Formularios */
+    --color-border: #1c6b6a;  /* Bordes y detalles */
+    --color-neon: #b8f2e6;    /* Acentos, brillos y textos principales */
+    --text-light: #e0e0e0;    /* Texto general */
+    --text-muted: #8ca3a6;    /* Texto secundario */
+}
+
+/* ==========================================================================
+   ESTRUCTURA BASE (Body y Textos)
+   ========================================================================== */
+body {
+    background-color: var(--bg-base);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h2, h3, h4, h5 {
+    color: var(--text-light);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+hr {
+    border-color: var(--color-border);
+    opacity: 0.5;
+}
+
+/* ==========================================================================
+   NAVEGACIÓN (Navbar)
+   ========================================================================== */
+.navbar-custom {
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.navbar-brand {
+    color: var(--color-neon) !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   TARJETAS Y DASHBOARD (Estilo Neón)
+   ========================================================================== */
+.widget-stat, .menu-card, .card {
+background-color: var(--bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 30px 20px; /* Le di un poco más de aire arriba y abajo */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card-header {
+    background-color: var(--bg-nav) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    color: var(--color-neon) !important;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* Hover para Widgets */
+.widget-stat:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-neon);
+    box-shadow: 0 8px 20px rgba(184, 242, 230, 0.15);
+}
+.widget-stat .number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--color-neon);
+}
+.widget-stat .label {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+/* Hover para Tarjetas de Menú */
+.menu-card {
+    padding: 30px 20px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-light);
+    display: block;
+}
+.menu-card:hover {
+    background-color: var(--bg-nav);
+    border-color: var(--color-border);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.menu-card .icon {
+    font-size: 2.5rem;
+    color: var(--color-border);
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+.menu-card:hover .icon {
+    color: var(--color-neon);
+    transform: scale(1.15);
+    text-shadow: 0 0 10px rgba(184, 242, 230, 0.4);
+}
+.menu-card:hover h5 {
+    color: var(--color-neon);
+}
+
+/* ==========================================================================
+   TABLAS (Estilo Oscuro Elegante)
+   ========================================================================== */
+.table {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(28, 107, 106, 0.15) !important;
+    color: var(--color-neon) !important;
+}
+.table > :not(caption) > * > * {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(28, 107, 106, 0.3);
+    color: inherit;
+    padding: 15px;
+}
+.table-dark {
+    background-color: var(--bg-nav) !important;
+}
+.table-dark th {
+    background-color: var(--bg-nav) !important;
+    color: var(--color-neon) !important;
+    border-bottom: 2px solid var(--color-border) !important;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   FORMULARIOS Y CAMPOS DE TEXTO
+   ========================================================================== */
+.form-label {
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+.form-control, .form-select {
+    background-color: var(--bg-nav);
+    border: 1px solid var(--color-border);
+    color: var(--text-light);
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-base);
+    border-color: var(--color-neon);
+    color: var(--color-neon);
+    box-shadow: 0 0 10px rgba(184, 242, 230, 0.2);
+}
+/* Cambiar el color del texto falso (placeholder) */
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   BOTONES (Interacciones con brillos)
+   ========================================================================== */
+/* Botón "Volver" (Secundario) */
+.btn-outline-secondary {
+    color: var(--text-light);
+    border-color: var(--color-border);
+}
+.btn-outline-secondary:hover {
+    background-color: var(--bg-nav);
+    color: var(--color-neon);
+    border-color: var(--color-neon);
+    box-shadow: 0 0 10px rgba(184, 242, 230, 0.2);
+}
+
+/* Botón Agregar / Guardar (Éxito) */
+.btn-success {
+    background-color: transparent;
+    color: var(--color-neon);
+    border: 1px solid var(--color-border);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-success:hover {
+    background-color: rgba(184, 242, 230, 0.1);
+    border-color: var(--color-neon);
+    color: var(--color-neon);
+    box-shadow: 0 0 15px rgba(184, 242, 230, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Botón Editar (Primario) */
+.btn-primary {
+    background-color: var(--color-border);
+    border-color: var(--color-border);
+    color: var(--text-light);
+}
+.btn-primary:hover {
+    background-color: var(--bg-card);
+    border-color: var(--color-neon);
+    color: var(--color-neon);
+}
+
+/* Botón Eliminar (Peligro) - Rojo oscuro para que no rompa la paleta */
+.btn-danger {
+    background-color: #521820;
+    border-color: #7a242f;
+    color: #ff9e9e;
+}
+.btn-danger:hover {
+    background-color: #7a242f;
+    border-color: #ff6b6b;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+}
+
+/* ==========================================================================
+   ETIQUETAS DE ESTADO (BADGES NEÓN)
+   ========================================================================== */
+.badge-neon {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.badge-neon-success {
+    background-color: rgba(184, 242, 230, 0.1);
+    color: var(--color-neon);
+    border: 1px solid var(--color-neon);
+    box-shadow: 0 0 8px rgba(184, 242, 230, 0.2);
+}
+
+.badge-neon-warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #ffd166;
+    border: 1px solid #ffd166;
+}
+
+.badge-neon-danger {
+    background-color: rgba(255, 107, 107, 0.1);
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+}
+
+.badge-neon-info {
+    background-color: rgba(28, 107, 106, 0.2);
+    color: var(--text-light);
+    border: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
+   BOTONES DE ACCIÓN MINIMALISTAS (TABLAS)
+   ========================================================================== */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    margin: 0 4px;
+    transition: all 0.3s ease;
+    background-color: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+/* Hover para Editar (Brillo Neón) */
+.btn-edit:hover {
+    background-color: rgba(184, 242, 230, 0.1);
+    color: var(--color-neon);
+    border-color: var(--color-neon);
+    box-shadow: 0 0 10px rgba(184, 242, 230, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Hover para Eliminar (Brillo Rojo Oscuro) */
+.btn-delete:hover {
+    background-color: rgba(255, 107, 107, 0.1);
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+    transform: translateY(-2px);
+}

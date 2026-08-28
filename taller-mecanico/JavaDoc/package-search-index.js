@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.taller"},{"l":"com.taller.config"},{"l":"com.taller.controlador"},{"l":"com.taller.modelo"},{"l":"com.taller.repositorio"},{"l":"com.taller.servicio"}];updateSearchResults();

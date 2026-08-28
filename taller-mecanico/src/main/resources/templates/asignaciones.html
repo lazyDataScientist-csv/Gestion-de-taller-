@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Asignaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="text-end mb-3">
+            <a th:href="@{/asignaciones/nuevo}" class="btn btn-success"> + Nueva Asignación</a>
+            <a th:href="@{/}" class="btn btn-outline-secondary me-2"> <i class="fas fa-arrow-left"></i> Volver al Inicio</a>
+
+        </div>
+        <h2 class="mb-4 text-center text-primary fw-bold">Asignaciones de Trabajo</h2>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Mantenimiento</th>
+                            <th>Mecánico</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="a : ${listaAsignaciones}">
+                            <td th:text="${a.asignacionId}"></td>
+                            <td th:text="${'Mantenimiento #' + a.mantenimiento.mantenimientoId + ' - ' + a.mantenimiento.vehiculo.placa}"></td>
+                            <td th:text="${a.mecanico.nombre}"></td>
+                            <td>
+                                <span th:text="${a.prioridad}" 
+                                      class="badge-neon" 
+                                      th:classappend="${a.prioridad == 'ALTA' ? 'badge-neon-danger' : (a.prioridad == 'BAJA' ? 'badge-neon-info' : 'badge-neon-success')}">
+                                </span>
+                            </td>
+                            <td>
+                                <span th:text="${a.estado}" 
+                                      class="badge-neon" 
+                                      th:classappend="${a.estado == 'PENDIENTE' ? 'badge-neon-warning' : (a.estado == 'EN PROCESO' ? 'badge-neon-info' : 'badge-neon-success')}">
+                                </span>
+                            </td>
+                            <td th:text="${#temporals.format(a.fechaAsignacion, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td class="text-center">
+                                <a th:href="@{/asignaciones/editar/{id}(id=${a.asignacionId})}" class="btn-action btn-edit" title="Editar Asignación">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+
+                                <a th:href="@{/asignaciones/eliminar/{id}(id=${a.asignacionId})}" class="btn-action btn-delete" title="Eliminar Asignación" onclick="return confirm('¿Quitar esta asignación?')">
+                                    <i class="fas fa-trash-can"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

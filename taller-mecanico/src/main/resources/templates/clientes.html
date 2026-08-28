@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div class="container mt-5">
+        
+        <div class="text-end mb-3">
+    <a th:href="@{/clientes/nuevo}" class="btn btn-success"> + Agregar Nuevo Cliente</a>
+    <a th:href="@{/}" class="btn btn-outline-secondary me-2"> <i class="fas fa-arrow-left"></i> Volver al Inicio</a>
+
+        </div>
+        <h2 class="mb-4 text-center text-primary fw-bold">Listado de Clientes del Taller</h2>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Dirección</th>
+            <th class="text-center">Acciones</th> </tr>
+    </thead>
+    <tbody>
+        <tr th:each="cliente : ${listaClientes}">
+            <td th:text="${cliente.clienteId}"></td>
+            <td th:text="${cliente.nombre}"></td>
+            <td th:text="${cliente.telefono}"></td>
+            <td th:text="${cliente.email}"></td>
+            <td th:text="${cliente.direccion}"></td>
+            <td class="text-center">
+                <a th:href="@{/clientes/editar/{id}(id=${cliente.clienteId})}" class="btn-action btn-edit" title="Editar Cliente">
+                    <i class="fas fa-pen"></i>
+                </a>
+
+                <a th:href="@{/clientes/eliminar/{id}(id=${cliente.clienteId})}" class="btn-action btn-delete" title="Eliminar Cliente" onclick="return confirm('¿Estás seguro de eliminar este cliente?')">
+                    <i class="fas fa-trash-can"></i>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

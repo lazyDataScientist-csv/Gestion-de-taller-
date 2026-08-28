@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Mantenimientos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="text-end mb-3">
+            <a th:href="@{/mantenimientos/nuevo}" class="btn btn-success"> + Iniciar Mantenimiento</a>
+            <a th:href="@{/}" class="btn btn-outline-secondary me-2"> <i class="fas fa-arrow-left"></i> Volver al Inicio</a>
+
+        </div>
+        <h2 class="mb-4 text-center text-primary fw-bold">Registro de Mantenimientos</h2>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Vehículo</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                            <th>Fecha Inicio</th>
+                            <th>Costo ($)</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="m : ${listaMantenimientos}">
+                            <td th:text="${m.mantenimientoId}"></td>
+                            <td th:text="${m.vehiculo.placa + ' (' + m.vehiculo.marca + ')'}"></td>
+                            <td th:text="${m.tipo}"></td>
+                            <td>
+                                <span th:text="${m.estado}" 
+                                      class="badge-neon" 
+                                      th:classappend="${m.estado == 'PENDIENTE' ? 'badge-neon-warning' : (m.estado == 'COMPLETADO' ? 'badge-neon-success' : 'badge-neon-info')}">
+                                </span>
+                            </td>
+                            <td th:text="${#temporals.format(m.fechaInicio, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${m.costo}"></td>
+                            <td class="text-center">
+                                <a th:href="@{/mantenimientos/editar/{id}(id=${m.mantenimientoId})}" class="btn btn-sm btn-outline-primary" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a th:href="@{/mantenimientos/eliminar/{id}(id=${m.mantenimientoId})}" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+
+                                <a th:href="@{/facturas/nuevo(mantenimientoId=${m.mantenimientoId})}" class="btn btn-sm btn-outline-warning ms-1" title="Generar Factura">
+                                    <i class="fas fa-file-invoice-dollar me-1"></i> Facturar
+                                </a>
+                                <a th:href="@{/facturas/autogenerar/{id}(id=${m.mantenimientoId})}" target="_blank" class="btn btn-sm btn-outline-danger ms-1" title="Auto-Generar y Descargar PDF">
+                                    <i class="fas fa-magic"></i> Auto-Facturar PDF
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

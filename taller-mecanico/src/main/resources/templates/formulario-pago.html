@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Pago - AutoSys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom mb-5">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-cogs me-2"></i> AutoSys Management</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0"><i class="fas fa-hand-holding-dollar me-2" style="color: var(--color-neon);"></i> Detalles del Pago</h3>
+            <a th:href="@{/pagos}" class="btn btn-outline-secondary">
+                <i class="fas fa-times me-1"></i> Cancelar
+            </a>
+        </div>
+
+        <div class="card shadow-lg" style="border: 1px solid var(--color-border); border-radius: 12px;">
+            <div class="card-body p-4 p-md-5">
+                
+                <form th:action="@{/pagos/guardar}" th:object="${pago}" method="POST">
+                    
+                    <input type="hidden" th:field="*{pagoId}">
+                    <input type="hidden" th:field="*{fechaPago}">
+
+                    <div class="row g-4">
+                        
+                        <div class="col-12">
+                            <label class="form-label"><i class="fas fa-file-invoice me-2" style="color: var(--text-muted);"></i>Factura a Pagar</label>
+                            <select th:field="*{factura}" class="form-select" required>
+                                <option value="">-- Seleccione la Factura --</option>
+                                <option th:each="f : ${listaFacturas}" 
+                                        th:value="${f.facturaId}" 
+                                        th:text="${'Factura #' + f.facturaId}"></option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label"><i class="fas fa-wallet me-2" style="color: var(--text-muted);"></i>Método de Pago</label>
+                            <select th:field="*{metodo}" class="form-select" required>
+                                <option value="">-- Seleccione Método --</option>
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
+                                <option value="Tarjeta de Débito">Tarjeta de Débito</option>
+                                <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label"><i class="fas fa-check-double me-2" style="color: var(--text-muted);"></i>Estado del Pago</label>
+                            <select th:field="*{estado}" class="form-select">
+                                <option value="PENDIENTE">PENDIENTE</option>
+                                <option value="COMPLETADO">COMPLETADO</option>
+                                <option value="RECHAZADO">RECHAZADO</option>
+                                <option value="ANULADO">ANULADO</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <hr class="mt-5 mb-4">
+                    
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-success px-4 py-2" style="border-radius: 8px;">
+                            <i class="fas fa-save me-2"></i> Guardar Pago
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

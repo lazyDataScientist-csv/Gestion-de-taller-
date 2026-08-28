@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Mecánicos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="text-end mb-3">
+            <a th:href="@{/mecanicos/nuevo}" class="btn btn-success"> + Agregar Mecánico</a>
+            <a th:href="@{/}" class="btn btn-outline-secondary me-2"> <i class="fas fa-arrow-left"></i> Volver al Inicio</a>
+
+        </div>
+        <h2 class="mb-4 text-center text-primary fw-bold">Listado de Mecánicos</h2>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover table-striped align-middle">
+                    <thead class="table-dark">
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Nivel de Experiencia</th>
+                            <th>Especialidad</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="mecanico : ${listaMecanicos}">
+                            <td th:text="${mecanico.mecanicoId}"></td>
+                            <td th:text="${mecanico.nombre}"></td>
+                            <td th:text="${mecanico.nivelExperiencia}"></td>
+                            <td th:text="${mecanico.especialidad}"></td>
+                            <td class="text-center">
+                                <a th:href="@{/mecanicos/editar/{id}(id=${mecanico.mecanicoId})}" class="btn-action btn-edit" title="Editar Mecánico">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+
+                                <a th:href="@{/mecanicos/eliminar/{id}(id=${mecanico.mecanicoId})}" class="btn-action btn-delete" title="Eliminar Mecánico" onclick="return confirm('¿Eliminar este mecánico?')">
+                                    <i class="fas fa-trash-can"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

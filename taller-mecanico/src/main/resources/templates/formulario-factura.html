@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Emisión de Factura - AutoSys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom mb-5">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-cogs me-2"></i> AutoSys Management</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0"><i class="fas fa-file-invoice-dollar me-2" style="color: var(--color-neon);"></i> Emisión de Factura</h3>
+            <a th:href="@{/facturas}" class="btn btn-outline-secondary">
+                <i class="fas fa-times me-1"></i> Cancelar
+            </a>
+        </div>
+
+        <div class="card shadow-lg" style="border: 1px solid var(--color-border); border-radius: 12px;">
+            <div class="card-body p-4 p-md-5">
+                
+                <form th:action="@{/facturas/guardar}" th:object="${factura}" method="POST">
+                    
+                    <input type="hidden" th:field="*{facturaId}">
+                    <input type="hidden" th:field="*{fecha}">
+
+                    <div class="row g-4">
+                        
+                        <div class="col-12">
+                            <label class="form-label"><i class="fas fa-car me-2" style="color: var(--text-muted);"></i>Vehículo (Cliente)</label>
+                            <select th:field="*{vehiculo}" class="form-select" required>
+                                <option value="">-- Seleccione Vehículo --</option>
+                                <option th:each="v : ${listaVehiculos}" 
+                                        th:value="${v.vehiculoId}" 
+                                        th:text="${v.placa + ' (' + v.cliente.nombre + ')'}"></option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label"><i class="fas fa-clipboard-list me-2" style="color: var(--text-muted);"></i>Mantenimiento Asociado (Opcional)</label>
+                            <select th:field="*{mantenimiento}" class="form-select">
+                                <option value="">-- Sin Mantenimiento Asociado --</option>
+                                <option th:each="m : ${listaMantenimientos}" 
+                                        th:value="${m.mantenimientoId}" 
+                                        th:text="${'Mantenimiento #' + m.mantenimientoId + ' - ' + m.tipo}"></option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label"><i class="fas fa-money-bill-wave me-2" style="color: var(--text-muted);"></i>Total a Cobrar ($)</label>
+                            <input type="number" step="0.01" th:field="*{total}" class="form-control" required min="0" placeholder="0.00">
+                        </div>
+
+                    </div>
+
+                    <hr class="mt-5 mb-4">
+                    
+                    <<div class="d-flex justify-content-end gap-3 mt-5 mb-2">
+                        
+                        <button type="submit" class="btn btn-success px-4 py-2" style="border-radius: 8px;">
+                            <i class="fas fa-save me-2"></i> Guardar Factura
+                        </button>
+                        
+                        <a th:if="${factura.facturaId != null}" th:href="@{/facturas/pdf/{id}(id=${factura.facturaId})}" target="_blank" class="btn btn-danger px-4 py-2" style="border-radius: 8px;">
+                            <i class="fas fa-file-pdf me-2"></i> Descargar PDF
+                        </a>
+                        
+                        <button th:if="${factura.facturaId == null}" type="button" class="btn btn-secondary px-4 py-2" style="border-radius: 8px;" disabled title="Debes guardar los datos antes de descargar">
+                            <i class="fas fa-file-pdf me-2"></i> PDF (Guardar Primero)
+                        </button>
+
+                        <a th:href="@{/facturas}" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 8px;">Cancelar</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

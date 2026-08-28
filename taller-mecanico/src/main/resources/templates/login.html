@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso - AutoSys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    
+    <style>
+        /* Estilos específicos para centrar el login en pantalla completa */
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-base); /* Fondo oscuro del taller */
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+            padding: 2.5rem;
+        }
+        .login-icon {
+            font-size: 3.5rem;
+            color: var(--color-neon);
+            text-shadow: 0 0 15px rgba(184, 242, 230, 0.4);
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card text-center">
+        <i class="fas fa-user-shield login-icon"></i>
+        <h3 class="mb-4" style="color: white; font-weight: 600;">Login</h3>
+
+        <div th:if="${param.error}" class="alert alert-danger text-start p-2 mb-4" role="alert" style="font-size: 0.9rem; border-radius: 8px;">
+            <i class="fas fa-exclamation-triangle me-2"></i> Usuario o contraseña incorrectos.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success text-start p-2 mb-4" role="alert" style="font-size: 0.9rem; border-radius: 8px;">
+            <i class="fas fa-check-circle me-2"></i> Sesión cerrada correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="POST" class="text-start">
+            
+            <div class="mb-4">
+                <label for="username" class="form-label" style="color: var(--text-muted); font-weight: 500;">
+                    <i class="fas fa-user me-2"></i>Usuario
+                </label>
+                <input type="text" id="username" name="username" class="form-control" required placeholder="Ingrese su usuario" autofocus>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label" style="color: var(--text-muted); font-weight: 500;">
+                    <i class="fas fa-lock me-2"></i>Contraseña
+                </label>
+                <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
+            </div>
+
+            <div class="d-grid mt-5">
+                <button type="submit" class="btn btn-success py-2" style="border-radius: 8px; font-weight: 600; font-size: 1.1rem;">
+                    <i class="fas fa-right-to-bracket me-2"></i> Ingresar al Sistema
+                </button>
+            </div>
+            
+        </form>
+    </div>
+
+</body>
+</html>

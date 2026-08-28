@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Centro de Notificaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="text-end mb-3">
+            <a th:href="@{/notificaciones/nueva}" class="btn btn-success"> + Redactar Notificación</a>
+            <a th:href="@{/}" class="btn btn-outline-secondary me-2"> <i class="fas fa-arrow-left"></i> Volver al Inicio</a>
+
+        </div>
+        <h2 class="mb-4 text-center text-primary fw-bold">Historial de Notificaciones</h2>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Mantenimiento</th>
+                            <th>Tipo</th>
+                            <th>Mensaje</th>
+                            <th>Fecha de Envío</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="n : ${listaNotificaciones}">
+                            <td th:text="${n.notificacionId}"></td>
+                            <td th:text="${'Mantenimiento #' + n.mantenimiento.mantenimientoId}"></td>
+                            <td>
+                                <span th:text="${n.tipo}" class="badge bg-info text-dark"></span>
+                            </td>
+                            <td th:text="${n.mensaje}"></td>
+                            <td th:text="${#temporals.format(n.fechaEnvio, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td class="text-center">
+                                <a th:href="@{/notificaciones/editar/{id}(id=${n.notificacionId})}" class="btn-action btn-edit" title="Editar Notificación">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+
+                                <a th:href="@{/notificaciones/eliminar/{id}(id=${n.notificacionId})}" class="btn-action btn-delete" title="Eliminar Notificación" onclick="return confirm('¿Eliminar esta notificación?')">
+                                    <i class="fas fa-trash-can"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
